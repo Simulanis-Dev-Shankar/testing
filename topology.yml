@@ -1,0 +1,58 @@
+name: testing
+hosts:
+  - name: ubuntu-mysql-database
+    base_box:
+      image: Ubuntu-MySQL-Database
+      mgmt_user: ubuntu
+    flavor: wazuh.dashboard
+  - name: debian-12-lightweight
+    base_box:
+      image: debian-12-lightweight
+      mgmt_user: ubuntu
+    flavor: standard.medium
+  - name: wazuh-agent-windows
+    base_box:
+      image: wazuh-agent-windows
+      mgmt_user: ubuntu
+    flavor: standard.medium
+routers:
+  - name: linux-advanced-router
+    base_box:
+      image: Linux-Advanced-Router
+      mgmt_user: ubuntu
+    flavor: standard.small
+networks:
+  - name: net-1
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+  - name: net-2
+    cidr: 10.10.2.0/24
+    accessible_by_user: true
+    hidden: false
+  - name: net-3
+    cidr: 10.10.3.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: ubuntu-mysql-database
+    network: net-2
+    ip: 10.10.2.10
+  - host: debian-12-lightweight
+    network: net-1
+    ip: 10.10.1.10
+  - host: wazuh-agent-windows
+    network: net-3
+    ip: 10.10.3.10
+router_mappings:
+  - router: linux-advanced-router
+    network: net-1
+    ip: 10.10.1.1
+  - router: linux-advanced-router
+    network: net-2
+    ip: 10.10.2.1
+  - router: linux-advanced-router
+    network: net-3
+    ip: 10.10.3.1
+groups:
+  []
